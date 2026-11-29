@@ -1,0 +1,33 @@
+check,pass,detail,gate_type
+Frozen study end date,TRUE,2026-09-18,critical
+Regulatory event date,TRUE,2025-07-29,critical
+Yahoo mandatory-factor frozen-end coverage,TRUE,mandatory covered=4/4; max allowed staleness days=0,critical
+Yahoo non-mandatory symbol availability,TRUE,failed non-mandatory symbols=0,diagnostic
+V2 frozen requested crypto universe,TRUE,requested main crypto=19; CETH excluded ex ante because Yahoo Finance OHLCV was unavailable in the audited V1 run.,critical
+Stable publication universe,TRUE,Structurally changing Hashdex DEFI/NCIQ product excluded from the stable single-asset panel.,critical
+No duplicate raw symbol-date rows,TRUE,duplicates=0,critical
+Eligible crypto ETP count >= 8,TRUE,n=19,critical
+Eligible control ETP count >= 3,TRUE,n=6,critical
+Primary endpoint hierarchy fixed,TRUE,"primary=ar_spread_5_bps; secondary=log_amihud,cs_spread_5_bps,log_dollar_volume",critical
+Primary baseline model estimated,TRUE,model=baseline_ar_spread_5_bps,critical
+Dynamic event-study estimated,TRUE,coefficients=192,critical
+Primary pre-trend covariance and test status documented,TRUE,status=unstable_raw_covariance; p=NA,critical
+No joint evidence of primary pre-trends at configured alpha,FALSE,p=NA; alpha=0.05. Non-rejection is not interpreted as proof of parallel trends.,diagnostic
+Wild-cluster bootstrap for primary effect,TRUE,Webb-weight wild cluster bootstrap completed; status=ok,critical
+Clustered VCOV PSD repair diagnostic,FALSE,unique model/context PSD repairs=21. Repairs are retained and audited; wild-cluster bootstrap is the few-cluster robustness layer.,diagnostic
+Matched-control common-support feasibility,FALSE,common-support pairs=0. Zero pairs means commodity controls do not overlap the crypto ETP pre-period feature box; matching is then not estimated rather than extrapolated.,diagnostic
+Matching balance diagnostic,FALSE,max |SMD|=NA; publication target <=0.25,diagnostic
+Control-reuse-weighted matching robustness,FALSE,Reuse-weighted primary matched estimate unavailable because usable common-support matches were not obtained.,diagnostic
+Crypto-specific underlying controls estimated,TRUE,Strictly lagged BTC/ETH return and absolute-return exposures included with fund/date FE.,critical
+Young-fund maturation robustness estimated,TRUE,Calendar fund age and crypto-specific time trend included.,critical
+Global and crypto-specific stress tests estimated,TRUE,Past-only VIX and underlying-crypto stress regimes both tested.,critical
+Staggered-adoption Sun-Abraham robustness,TRUE,ATT rows=4; dynamic rows=2999,critical
+Formal concentration ITS/HAC models,TRUE,rows=20,critical
+Corporate-action retrieval/audit,TRUE,retrieval_ok=TRUE; symbols=25; skipped_price_unavailable=0; actions=16; extreme returns=9,critical
+Past-only stress threshold,TRUE,VIX/underlying q=0.9; lookback=252; state variables and thresholds use only information available before ETF date t,critical
+No blind winsorization,TRUE,Extreme returns are flagged and retained; no automatic winsorization.,critical
+Fund-specific implementation dates never imputed,TRUE,Unknown dates remain NA; medium/unknown dates are excluded from high-confidence operational analysis.,critical
+NAV coverage gate,TRUE,"rows=2574; funds=6; BTC funds=3; ETH funds=3; high-confidence implementation funds with adequate pre/post NAV=6 (BTC=3, ETH=3); input SHA-256=9eb774ab7c27f18cc42fcc51ca36389061b74807375af6adfcf6009877e460e1",critical
+NAV arbitrage-efficiency models estimated,TRUE,Absolute premium/discount and NAV-tracking models both estimated.,critical
+renv lockfile reproducibility,TRUE,renv.lock written successfully.,critical
+Wild bootstrap confidence intervals audited,TRUE,rows=12; recovered=2; unavailable=0. See bootstrap_ci_check.csv.,diagnostic

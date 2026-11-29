@@ -1,0 +1,2 @@
+ticker,document,period_end,measurement_period,settlement_activity,quantity,quantity_unit,reported_fair_value_usd,first_execution_date,source_url
+BITB,Form 10-Q,2025-09-30,nine months ended 2025-09-30,Bitcoin in-kind purchases,5.38,BTC,620000,,https://www.sec.gov/Archives/edgar/data/1763415/000119312525274482/bitb-20250930.htm

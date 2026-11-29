@@ -1,0 +1,13 @@
+ticker,file,url,input_unit,expected_start,expected_end,version_note
+IBIT,IBIT.html,https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf,percent,2025-01-02,2026-09-18,URL and coverage register. Original issuer HTML checksum not recovered.
+ETHA,ETHA.html,https://www.ishares.com/us/products/337614/ishares-ethereum-trust-etf,percent,2025-01-02,2026-09-18,URL and coverage register. Original issuer HTML checksum not recovered.
+BITB,BITB.html,https://bitbetf.com/,basis points,2025-01-02,2026-09-18,URL and coverage register. Original issuer HTML checksum not recovered.
+ETHW,ETHW.html,https://ethwetf.com/,basis points,2025-01-02,2026-09-18,URL and coverage register. Original issuer HTML checksum not recovered.
+HODL,HODL_2025.html,https://www.vaneck.com/us/en/PremiumDiscountChart.aspx?tkr=HODL&qtr=Last%20CY,percent,2025-01-01,2025-12-31,URL and coverage register. Original issuer HTML checksum not recovered.
+HODL,HODL_2026-Q1.html,https://www.vaneck.com/us/en/PremiumDiscountChart.aspx?tkr=HODL&qtr=2026-Q1,percent,2026-01-01,2026-03-31,URL and coverage register. Original issuer HTML checksum not recovered.
+HODL,HODL_2026-Q2.html,https://www.vaneck.com/us/en/PremiumDiscountChart.aspx?tkr=HODL&qtr=2026-Q2,percent,2026-04-01,2026-06-30,URL and coverage register. Original issuer HTML checksum not recovered.
+HODL,HODL_2026-Q3.html,https://www.vaneck.com/us/en/PremiumDiscountChart.aspx?tkr=HODL&qtr=2026-Q3,percent,2026-07-01,2026-09-30,URL and coverage register. Original issuer HTML checksum not recovered.
+ETHV,ETHV_2025.html,https://www.vaneck.com/us/en/PremiumDiscountChart.aspx?tkr=ETHV&qtr=Last%20CY,percent,2025-01-01,2025-12-31,URL and coverage register. Original issuer HTML checksum not recovered.
+ETHV,ETHV_2026-Q1.html,https://www.vaneck.com/us/en/PremiumDiscountChart.aspx?tkr=ETHV&qtr=2026-Q1,percent,2026-01-01,2026-03-31,URL and coverage register. Original issuer HTML checksum not recovered.
+ETHV,ETHV_2026-Q2.html,https://www.vaneck.com/us/en/PremiumDiscountChart.aspx?tkr=ETHV&qtr=2026-Q2,percent,2026-04-01,2026-06-30,URL and coverage register. Original issuer HTML checksum not recovered.
+ETHV,ETHV_2026-Q3.html,https://www.vaneck.com/us/en/PremiumDiscountChart.aspx?tkr=ETHV&qtr=2026-Q3,percent,2026-07-01,2026-09-30,URL and coverage register. Original issuer HTML checksum not recovered.

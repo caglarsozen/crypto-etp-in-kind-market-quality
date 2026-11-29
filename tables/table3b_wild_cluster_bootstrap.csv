@@ -1,0 +1,5 @@
+model,term,B,weight_type,fwildclusterboot_version,p_value_wild,conf_low_wild,conf_high_wild,status
+baseline_ar_spread_5_bps,treated_post,9999,webb,0.14.3,0.0016001600160016,-66.6385466211122,-21.1045386227539,ok
+baseline_log_amihud,treated_post,9999,webb,0.14.3,0.954195419541954,-0.00225169759909122,0.00207358071106692,ok
+baseline_cs_spread_5_bps,treated_post,9999,webb,0.14.3,0.0013001300130013,-23.9584665853939,-8.87312561873436,ok
+baseline_log_dollar_volume,treated_post,9999,webb,0.14.3,0.0017001700170017,-1.36901055464859,-0.50224800527013,ok

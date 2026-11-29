@@ -1,0 +1,5 @@
+test,statistic,df,p_value,status,n_terms,min_raw_eigenvalue,max_raw_eigenvalue,n_negative_raw,rank_raw_positive,raw_rcond,repair_frobenius,repair_max_abs_diag_change,outcome
+pretrend_ar_spread_5_bps,,,,unstable_raw_covariance,23,-104.20702530192,12441.6532041064,3,20,0.000215201973049772,216.008647257115,145.697214783437,ar_spread_5_bps
+pretrend_log_amihud,,,,unstable_raw_covariance,23,-0.000000833762425152238,0.000166028273882164,3,20,0.0000152208830429165,0.00000160836880294259,0.000000535229556272255,log_amihud
+pretrend_cs_spread_5_bps,,,,unstable_raw_covariance,23,-24.7038926460823,2632.92919285259,4,19,0.000234941022058929,30.6945620614901,11.786496322744,cs_spread_5_bps
+pretrend_log_dollar_volume,,,,unstable_raw_covariance,23,-0.00692274871419631,1.40873659804678,6,17,0.00023066595114084,0.0101530496262498,0.00592517873797853,log_dollar_volume

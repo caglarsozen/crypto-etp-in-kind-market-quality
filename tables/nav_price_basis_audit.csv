@@ -1,0 +1,7 @@
+symbol,nav_price_basis,n_rows,first_date,last_date,n_price_nav_ratio_outside_half_to_two,n_consecutive_tracking
+BITB,Bitwise issuer-reported price/NAV,429,2025-01-02,2026-09-18,0,428
+ETHA,BlackRock issuer-reported price/NAV,429,2025-01-02,2026-09-18,0,428
+ETHV,VanEck issuer-reported price/NAV,429,2025-01-02,2026-09-18,0,428
+ETHW,Bitwise issuer-reported price/NAV,429,2025-01-02,2026-09-18,0,428
+HODL,VanEck issuer-reported price/NAV,429,2025-01-02,2026-09-18,0,428
+IBIT,BlackRock issuer-reported price/NAV,429,2025-01-02,2026-09-18,0,428

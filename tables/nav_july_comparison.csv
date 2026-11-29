@@ -1,0 +1,7 @@
+asset,outcome,omitted_sponsor,event_date,window_first,window_last,early_tickers,cash_tickers,early_funds,cash_funds,pre_sessions,post_sessions,reference_sessions,reference_gap_bps,mean_post_centered_gap_bps,status
+BTC,abs_premium_bps,None,2025-07-31,2025-06-03,2025-09-26,"IBIT, BITB",HODL,2,1,40,40,10,-0.258737154304299,0.854106741548546,descriptive_same_asset_comparison
+BTC,signed_premium_bps,None,2025-07-31,2025-06-03,2025-09-26,"IBIT, BITB",HODL,2,1,40,40,10,-2.23492839936858,2.37671902105259,descriptive_same_asset_comparison
+BTC,abs_tracking_gap_bps,None,2025-07-31,2025-06-03,2025-09-26,"IBIT, BITB",HODL,2,1,40,39,10,0.324892892861557,0.135766304411105,descriptive_same_asset_comparison
+ETH,abs_premium_bps,None,2025-07-31,2025-06-03,2025-09-26,"ETHA, ETHW",ETHV,2,1,40,40,10,2.4043668456158,-2.73582044215147,descriptive_same_asset_comparison
+ETH,signed_premium_bps,None,2025-07-31,2025-06-03,2025-09-26,"ETHA, ETHW",ETHV,2,1,40,40,10,4.83310307026753,-5.48492072619949,descriptive_same_asset_comparison
+ETH,abs_tracking_gap_bps,None,2025-07-31,2025-06-03,2025-09-26,"ETHA, ETHW",ETHV,2,1,40,39,10,4.88330426594763,-5.97688941599767,descriptive_same_asset_comparison

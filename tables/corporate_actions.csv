@@ -1,0 +1,17 @@
+symbol,action_date,action_type,action_value
+ARKB,2025-06-16,split,0.333333333333333
+HODL,2025-02-14,split,0.25
+BTC,2024-11-20,split,5
+ETHE,2026-01-05,dividend,0.083
+ETHE,2026-02-03,dividend,0.026
+ETHE,2026-03-03,dividend,0.021
+ETHE,2026-04-07,dividend,0.023
+ETHE,2026-05-05,dividend,0.025
+ETHE,2026-06-03,dividend,0.02
+ETHE,2026-07-07,dividend,0.022
+ETHE,2026-08-04,dividend,0.022
+ETHE,2026-09-03,dividend,0.026
+ETH,2024-11-20,split,10
+ETH,2026-09-03,dividend,0.035
+PPLT,2026-05-18,split,0.1
+PALL,2026-05-18,split,0.2

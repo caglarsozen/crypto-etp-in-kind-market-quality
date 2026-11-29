@@ -1,0 +1,9 @@
+model,term,B,weight_type,fwildclusterboot_version,p_value_wild,conf_low_wild,conf_high_wild,status,variance_clusters
+fund_specific_ar_spread_5_bps,active_inkind,9999,webb,0.14.3,0.973797379737974,,,ok,symbol+date
+fund_specific_ar_spread_5_bps,active_inkind,9999,webb,0.14.3,0.973797379737974,,,ok,symbol
+fund_specific_log_amihud,active_inkind,9999,webb,0.14.3,0.495049504950495,-0.00127252483272687,0.0104192064202907,ok,symbol+date
+fund_specific_log_amihud,active_inkind,9999,webb,0.14.3,0.495449544954496,-0.00127591108424647,0.010421465819501,ok,symbol
+fund_specific_cs_spread_5_bps,active_inkind,9999,webb,0.14.3,0.891789178917892,-61.9750247902206,57.7615621721596,ok,symbol+date
+fund_specific_cs_spread_5_bps,active_inkind,9999,webb,0.14.3,0.891889188918892,-62.6025010693545,58.4261229113103,ok,symbol
+fund_specific_log_dollar_volume,active_inkind,9999,webb,0.14.3,0.726772677267727,-2.28457858399278,2.12810765912896,ok,symbol+date
+fund_specific_log_dollar_volume,active_inkind,9999,webb,0.14.3,0.726672667266727,-2.28508754771586,2.13943276921124,ok,symbol

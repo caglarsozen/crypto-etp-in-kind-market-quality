@@ -1,0 +1,69 @@
+file,format_note
+tables/bootstrap_ci_check.csv,Exact original output
+tables/control_match_map.csv,Exact original output
+tables/corporate_action_audit.csv,Raw market data columns removed
+tables/corporate_action_download_audit.csv,Exact original output
+tables/corporate_actions.csv,Exact original output
+tables/data_quality_raw.csv,Exact original output
+tables/etp_manifest.csv,Exact original output
+tables/external_input_manifest.csv,Exact original output
+tables/extreme_return_audit.csv,Raw market data columns removed
+tables/factor_manifest.csv,Exact original output
+tables/implementation_date_audit.csv,Exact original output
+tables/liquidity_concentration_daily.csv,Exact original output
+tables/matching_balance_smd.csv,Exact original output
+tables/matching_common_support_bounds.csv,Exact original output
+tables/monthly_liquidity_panel.csv,Exact original output
+tables/nav_coverage_audit.csv,Exact original output
+tables/nav_input_quality.csv,Exact original output
+tables/nav_price_basis_audit.csv,Exact original output
+tables/package_versions.csv,Exact original output
+tables/primary_effect_summary.csv,Exact original output
+tables/publication_audit.csv,Exact original output
+tables/review_bitcoin_ether_equality.csv,Exact original output
+tables/review_common_date_magnitudes.csv,Exact original output
+tables/review_covariance_diagnostics.csv,Exact original output
+tables/review_operational_event_time.csv,Comparison group daily levels removed
+tables/review_operational_evidence.csv,Exact original output
+tables/review_operational_omit_sponsor.csv,Exact original output
+tables/review_operational_support.csv,Exact original output
+tables/review_operational_wild_bootstrap.csv,Exact original output
+tables/review_outcome_distribution.csv,Exact original output
+tables/review_pretrend_magnitudes.csv,Exact original output
+tables/review_rolling_window_sensitivity.csv,Exact original output
+tables/review_spread_truncation.csv,Exact original output
+tables/robustness_alternative_liquidity_measures.csv,Exact original output
+tables/robustness_event_windows.csv,Exact original output
+tables/robustness_placebo_dates.csv,Exact original output
+tables/robustness_samples.csv,Exact original output
+tables/table2_pre_post_summary.csv,Exact original output
+tables/table3_baseline_did.csv,Exact original output
+tables/table3b_wild_cluster_bootstrap.csv,Exact original output
+tables/table4_dynamic_event_study.csv,Exact original output
+tables/table4b_joint_pretrend_tests.csv,Exact original output
+tables/table5_btc_eth_heterogeneity.csv,Exact original output
+tables/table6_fund_type_heterogeneity.csv,Exact original output
+tables/table7_size_heterogeneity.csv,Exact original output
+tables/table8_stress_interactions.csv,Exact original output
+tables/table8b_crypto_specific_stress.csv,Exact original output
+tables/table8c_underlying_adjusted_did.csv,Exact original output
+tables/table8d_fund_age_trend_robustness.csv,Exact original output
+tables/table9_fund_specific_implementation.csv,Exact original output
+tables/table9b_sunab_att.csv,Exact original output
+tables/table9c_sunab_dynamic.csv,Exact original output
+tables/table_concentration_its_hac.csv,Exact original output
+tables/table_nav_fund_specific_implementation.csv,Exact original output
+tables/ticker_eligibility.csv,Exact original output
+tables/vcov_psd_repair_audit.csv,Exact original output
+tables/yahoo_cache_coverage_audit.csv,Exact original output
+tables/yahoo_cache_provenance.csv,Exact original output
+tables/yahoo_download_audit.csv,Exact original output
+tables/yahoo_input_manifest.csv,Local path replaced by relative source name
+tables/nav_coverage.csv,Reproduced and matched original output checksum
+tables/nav_july_comparison.csv,Reproduced and matched original output checksum
+tables/nav_july_sponsor_sensitivity.csv,Reproduced and matched original output checksum
+tables/nav_fund_before_after.csv,Reproduced and matched original output checksum
+tables/nav_july_event_days.csv,Reproduced against original checksum before removing group daily levels
+tables/nav_sources.csv,Source register reconstructed from the verified analysis module and issuer records
+tables/period_level_use_evidence.csv,New contextual disclosure check for the manuscript
+tables/external_ohlc_crosscheck.csv,New targeted check against a separately published price table

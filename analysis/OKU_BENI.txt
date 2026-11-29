@@ -1,0 +1,44 @@
+KRİPTO ETP MAKALESİ TAM ÇALIŞTIRMA PAKETİ
+Sürüm 2.2.2
+
+BAŞLATMA
+
+ZIP dosyasının tamamını ayıklayın. Dört R dosyasını aynı klasörde tutun.
+RStudio Console ekranında aşağıdaki satırı çalıştırın.
+
+source(file.choose(), local = new.env())
+
+Açılan pencerede BASLAT_TAM_ANALIZ.R dosyasını seçin.
+
+VERİ VE ÇIKTILAR
+
+Başlatıcı önceki çalışmanın Yahoo anlık görüntüsünü bulur ve SHA-256
+değerini doğrular. Bu dosya bulunamazsa yerel veri önbelleğini okur ve
+eksik serileri Yahoo Finance'ten indirir. Analizin veri kesimi
+18 Eylül 2026'dır. Gerekli veri ve paket indirmeleri internet kullanır.
+
+Başlatıcı, indirilenler klasöründe, geçerli çalışma dizininde ve
+paketin yanındaki klasörlerde mevcut veri klasörünü arar. Veri başka
+bir yerdeyse başlatmadan önce CRYPTO_ETP_DATA_ROOT ortam değişkenine
+data_cache klasörünü içeren proje yolunu yazabilirsiniz.
+
+R kodu, altı fon için 2 Ocak 2025–18 Eylül 2026 aralığındaki ihraççı
+prim/iskonto verisini hazırlar. Fiyat-NAV oranlarının kaynağı
+nav/nav_source_manifest.csv dosyasında kayıtlıdır.
+
+Her tam çalışma out_crypto_etp_inkind_v2_2_2_FULL ile başlayan yeni bir
+sonuç klasörü yazar. Console'da FULL ANALYSIS COMPLETE satırı ve klasör
+yolu göründüğünde çıktılar yazılmış ve SHA-256 kontrolleri yapılmıştır.
+
+ÖNEMLİ DOSYALAR
+
+csv/publication_audit.csv            Kapsam, modeller ve tanı kontrolleri
+csv/bootstrap_ci_check.csv          Webb güven aralıkları ve yeniden sınanan satırlar
+nav/nav_july_comparison.csv          Temmuz fiyat–NAV karşılaştırması
+nav/nav_fund_before_after.csv        Kasım dahil fon bazında önce–sonra özetleri
+csv/yahoo_input_manifest.csv        Kullanılan OHLCV girdi yolu ve girdi türü
+logs/renv.lock                       Paket sürümleri
+
+Temmuz NAV karşılaştırmasında her varlık için tek belgelenmiş nakit
+karşılaştırma fonu vardır. Bu tablo betimseldir. Tanı bulguları
+publication_audit.csv dosyasında saklanır.

@@ -1,0 +1,5 @@
+model,n_obs,n_funds,n_dates,term,estimate,std_error,p_value,conf_low,conf_high,outcome,aggregation
+five_day_within_regime_ar_spread_5_bps,15406,25,664,treated_post,-43.1901662479438,10.9415114374219,0.000601797723558992,-65.7723359656754,-20.6079965302122,ar_spread_5_bps,five_day_within_regime
+five_day_within_regime_cs_spread_5_bps,15406,25,664,treated_post,-17.0718695577658,3.36900882380923,0.0000350517029112097,-24.0251620233378,-10.1185770921938,cs_spread_5_bps,five_day_within_regime
+five_day_nonoverlap_ar_spread_5_bps,2601,25,112,treated_post,-69.3327681525884,25.7060099694924,0.0125888762870211,-122.38736515382,-16.2781711513572,ar_spread_5_bps,five_day_nonoverlap
+five_day_nonoverlap_cs_spread_5_bps,2601,25,112,treated_post,-16.7990183774053,7.2623504722176,0.0295986523455082,-31.7877730710538,-1.8102636837568,cs_spread_5_bps,five_day_nonoverlap

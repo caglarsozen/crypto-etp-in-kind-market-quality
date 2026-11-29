@@ -1,0 +1,22 @@
+event_id,model,context,message
+1,"ar_spread_5_bps ~ i(event_week, crypto_etp, ref = -1)",feols,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+2,"log_amihud ~ i(event_week, crypto_etp, ref = -1)",feols,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+3,"cs_spread_5_bps ~ i(event_week, crypto_etp, ref = -1)",feols,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+4,"log_dollar_volume ~ i(event_week, crypto_etp, ref = -1)",feols,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+5,pretrend_ar_spread_5_bps,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+6,pretrend_log_amihud,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+7,pretrend_cs_spread_5_bps,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+8,pretrend_log_dollar_volume,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+9,log_amihud ~ post_new + post_legacy + post_mini,feols,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+10,sunab_ar_spread_5_bps,feols,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+11,sunab_log_amihud,feols,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+12,sunab_cs_spread_5_bps,feols,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+13,sunab_log_dollar_volume,feols,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+14,event.ar_spread_5_bps,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+15,event.log_amihud,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+16,event.cs_spread_5_bps,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+17,event.log_dollar_volume,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+18,sunab.ar_spread_5_bps,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+19,sunab.log_amihud,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+20,sunab.cs_spread_5_bps,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).
+21,sunab.log_dollar_volume,raw_vs_repaired,The VCOV matrix is not positive definite and was 'fixed' (see ?vcov).

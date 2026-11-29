@@ -1,0 +1,19 @@
+asset,outcome,omitted_sponsor,event_date,window_first,window_last,early_tickers,cash_tickers,early_funds,cash_funds,pre_sessions,post_sessions,reference_sessions,reference_gap_bps,mean_post_centered_gap_bps,status
+BTC,abs_premium_bps,Bitwise,2025-07-31,2025-06-03,2025-09-26,IBIT,HODL,1,1,40,40,10,-0.317474308608596,1.10821348309709,descriptive_same_asset_comparison
+BTC,signed_premium_bps,Bitwise,2025-07-31,2025-06-03,2025-09-26,IBIT,HODL,1,1,40,40,10,-0.869856798737158,1.55343804210519,descriptive_same_asset_comparison
+BTC,abs_tracking_gap_bps,Bitwise,2025-07-31,2025-06-03,2025-09-26,IBIT,HODL,1,1,40,39,10,1.14062694903324,-0.733857025324139,descriptive_same_asset_comparison
+ETH,abs_premium_bps,Bitwise,2025-07-31,2025-06-03,2025-09-26,ETHA,ETHV,1,1,40,40,10,1.60873369123161,-0.121640884302933,descriptive_same_asset_comparison
+ETH,signed_premium_bps,Bitwise,2025-07-31,2025-06-03,2025-09-26,ETHA,ETHV,1,1,40,40,10,6.06620614053505,-7.86984145239898,descriptive_same_asset_comparison
+ETH,abs_tracking_gap_bps,Bitwise,2025-07-31,2025-06-03,2025-09-26,ETHA,ETHV,1,1,40,39,10,2.98067770023834,-1.68136474910115,descriptive_same_asset_comparison
+BTC,abs_premium_bps,BlackRock,2025-07-31,2025-06-03,2025-09-26,BITB,HODL,1,1,40,40,10,-0.200000000000001,0.600000000000001,descriptive_same_asset_comparison
+BTC,signed_premium_bps,BlackRock,2025-07-31,2025-06-03,2025-09-26,BITB,HODL,1,1,40,40,10,-3.6,3.2,descriptive_same_asset_comparison
+BTC,abs_tracking_gap_bps,BlackRock,2025-07-31,2025-06-03,2025-09-26,BITB,HODL,1,1,40,39,10,-0.490841163310126,1.00538963414635,descriptive_same_asset_comparison
+ETH,abs_premium_bps,BlackRock,2025-07-31,2025-06-03,2025-09-26,ETHW,ETHV,1,1,40,40,10,3.2,-5.35,descriptive_same_asset_comparison
+ETH,signed_premium_bps,BlackRock,2025-07-31,2025-06-03,2025-09-26,ETHW,ETHV,1,1,40,40,10,3.6,-3.1,descriptive_same_asset_comparison
+ETH,abs_tracking_gap_bps,BlackRock,2025-07-31,2025-06-03,2025-09-26,ETHW,ETHV,1,1,40,39,10,6.78593083165692,-10.2724140828942,descriptive_same_asset_comparison
+BTC,abs_premium_bps,VanEck,2025-07-31,2025-06-03,2025-09-26,"IBIT, BITB","",2,0,0,0,0,,,insufficient_comparison_support
+BTC,signed_premium_bps,VanEck,2025-07-31,2025-06-03,2025-09-26,"IBIT, BITB","",2,0,0,0,0,,,insufficient_comparison_support
+BTC,abs_tracking_gap_bps,VanEck,2025-07-31,2025-06-03,2025-09-26,"IBIT, BITB","",2,0,0,0,0,,,insufficient_comparison_support
+ETH,abs_premium_bps,VanEck,2025-07-31,2025-06-03,2025-09-26,"ETHA, ETHW","",2,0,0,0,0,,,insufficient_comparison_support
+ETH,signed_premium_bps,VanEck,2025-07-31,2025-06-03,2025-09-26,"ETHA, ETHW","",2,0,0,0,0,,,insufficient_comparison_support
+ETH,abs_tracking_gap_bps,VanEck,2025-07-31,2025-06-03,2025-09-26,"ETHA, ETHW","",2,0,0,0,0,,,insufficient_comparison_support

@@ -1,0 +1,9 @@
+variable,stage,smd
+mean_log_dv,unmatched,-0.736756281575644
+mean_ar20,unmatched,3.73551197357874
+mean_park,unmatched,3.09727280626233
+mean_abs_ret,unmatched,2.864672696818
+mean_log_dv,matched,
+mean_ar20,matched,
+mean_park,matched,
+mean_abs_ret,matched,

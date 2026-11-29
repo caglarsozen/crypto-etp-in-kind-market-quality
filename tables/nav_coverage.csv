@@ -1,0 +1,7 @@
+ticker,asset,sponsor,implementation_date,source_files,first_date,last_date,sessions,missing_sessions,pre_implementation,post_implementation,tracking_sessions
+BITB,BTC,Bitwise,2025-07-31,BITB.html,2025-01-02,2026-09-18,429,0,143,285,428
+ETHA,ETH,BlackRock,2025-07-31,ETHA.html,2025-01-02,2026-09-18,429,0,143,285,428
+ETHV,ETH,VanEck,2025-11-20,ETHV_2025.html; ETHV_2026-Q1.html; ETHV_2026-Q2.html; ETHV_2026-Q3.html,2025-01-02,2026-09-18,429,0,222,206,428
+ETHW,ETH,Bitwise,2025-07-31,ETHW.html,2025-01-02,2026-09-18,429,0,143,285,428
+HODL,BTC,VanEck,2025-11-20,HODL_2025.html; HODL_2026-Q1.html; HODL_2026-Q2.html; HODL_2026-Q3.html,2025-01-02,2026-09-18,429,0,222,206,428
+IBIT,BTC,BlackRock,2025-07-31,IBIT.html,2025-01-02,2026-09-18,429,0,143,285,428

@@ -1,0 +1,5 @@
+symbol,role
+BTC-USD,BTC underlying proxy
+ETH-USD,ETH underlying proxy
+^VIX,stress control
+SPY,broad equity control
