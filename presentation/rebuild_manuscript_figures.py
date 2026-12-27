@@ -29,8 +29,8 @@ fig, ax = plt.subplots(figsize=(9, 2.2))
 stages = [
     ("11 Jan 2024", "Spot Bitcoin\nETPs begin"), ("23 Jul 2024", "Spot Ether\nETPs begin"),
     ("29 Jul 2025", "SEC orders permit\nin-kind processing"),
-    ("31 Jul 2025", "Early availability\nmarkers for six funds"),
-    ("20 Nov 2025", "VanEck agreement\nchanges for two funds"),
+    ("31 Jul 2025", "Registration effective\nfor six funds"),
+    ("20 Nov 2025", "VanEck amends\nagreement forms"),
 ]
 ax.axhline(0, xmin=.06, xmax=.94, color="#aab2bb", lw=1.6)
 for i, (stamp, desc) in enumerate(stages):

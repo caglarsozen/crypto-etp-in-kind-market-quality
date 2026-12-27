@@ -2,6 +2,12 @@
 
 Python 3.12.16 was used for the calculations. All dates below refer to 2025 except the end of the full panel. Original tables remain in the parent tables directory. The script reads the full common calendar before forming a tracking gap.
 
+## Reading the July indicator
+
+Early means registration effective on 31 July 2025. For ETHA this is a registration marker even though the prospectus and 5 August report record no in-kind agreement. The September-quarter report names Virtu as of the report date in November. We leave the agreement date and first order unknown. See sources.csv for the participant evidence.
+
+In the full model the ETHA marker is one from 31 July. In the regression through 30 September the early-by-post interaction for ETHA is zero through 30 July. We omit 31 July and set the interaction to one on all 42 deviation dates from 1 August and all 41 tracking dates from 4 August. These dates include sessions without a documented agreement. The September cutoff addresses the status of HODL and ETHV only.
+
 ## Same-asset comparisons
 
 For each fund, the signed premium p is expressed in basis points (bp). The absolute deviation is |p|. The tracking gap is 10,000 times the absolute first difference in log(1 + p/10,000) over consecutive sessions. Equal weights apply to IBIT and BITB against HODL, and ETHA and ETHW against ETHV. A positive contrast means the early group's mean absolute outcome increased relative to its comparator. The sign alone says nothing about the change in either level.
@@ -28,3 +34,14 @@ For an observation let x be the two-way demeaned marker and u the fitted residua
 For this balanced design the residualized marker is the product of centered early status and centered inside status. A regression of each fund's inside-minus-outside difference on an intercept and early membership therefore gives the same slope and fund-cluster scores as the full regression. Under a zero slope, the restricted residual differences are those six differences minus their grand mean. Multiply each by one fund weight, re-center, refit the slope and recompute a fund-clustered t statistic. The common degrees-of-freedom factor cancels in the comparison.
 
 Enumerate the Cartesian product of the six equiprobable values ±sqrt(1/2), ±1 and ±sqrt(3/2) over six funds. The two-sided p-value counts absolute t statistics at least as large as the observed one, including ties within 1e−10, and divides by 46,656. Enumeration removes simulation error conditional on these weights. There are three sponsors and one sponsor accounts for both late funds. Dependence within sponsor and time-varying sponsor shocks remain unresolved. This calculation is separate from the original 9,999-draw spread procedure. See Webb (2023), doi 10.1111/caje.12661, and MacKinnon and Webb (2018), doi 10.1111/ectj.12107.
+
+## Sensitivity to ETHA membership
+
+ether_without_etha.csv uses the same two pre-event cutoffs, three lengths, 40 post-event deviations and 39 strictly post-event tracking pairs. Each contrast is the change in ETHW minus the change in ETHV. The script verifies both ten-session contrasts ending 30 July against the original BlackRock omission for Ether.
+
+panels_without_etha.csv uses the inside-minus-outside changes for the original date sets from model_inputs.csv. For each outcome write d(f) for this change at fund f. The two calculations are descriptive.
+
+- The five-fund fixed-effects coefficient is mean[d(IBIT), d(BITB), d(ETHW)] minus mean[d(HODL), d(ETHV)]. Bitcoin accounts for two thirds of the July group and one half of the November group.
+- The equal-asset contrast averages the two differences with weights of one half each. The Bitcoin difference is mean[d(IBIT), d(BITB)] minus d(HODL). The Ether difference is d(ETHW) minus d(ETHV).
+
+Neither calculation shifts a marker or estimates the agreement date. The conventional intervals and enumerated tests in estimates.csv apply to the six-fund designs only. The omission exercises use the NAV panel. The eight-fund spread panel retains the registration classification.

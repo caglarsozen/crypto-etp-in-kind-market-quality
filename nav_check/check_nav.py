@@ -1,4 +1,4 @@
-"""Recalculate the July contrasts and the six-fund NAV regressions.
+"""Recalculate the July contrasts and the NAV documentation-date regressions and ETHA omission checks.
 
 Run without arguments to verify published aggregates. Supply --panel to
 re-estimate from the original joined CSV or a NAV-only extract. This program
@@ -22,7 +22,11 @@ FIRST = "2025-01-02"
 LAST = "2026-09-18"
 GROUPS = {"BTC": ["IBIT", "BITB", "HODL"], "ETH": ["ETHA", "ETHW", "ETHV"]}
 FUNDS = ["IBIT", "BITB", "ETHA", "ETHW", "HODL", "ETHV"]
-EARLY = np.array([1., 1., 1., 1., 0., 0.])
+# All retained July funds share the same SEC registration effectiveness date.
+# ETHA had no signed in-kind AP agreement on 31 July or as of 5 August.
+# No observation is assigned a conjectured operational or first-use date.
+JULY_FUNDS = ("IBIT", "BITB", "ETHA", "ETHW")
+EARLY = np.array([float(fund in JULY_FUNDS) for fund in FUNDS])
 OUTCOMES = ["abs_premium_bps", "abs_tracking_gap_bps"]
 POST_START = dict(zip(OUTCOMES, ["2025-08-01", "2025-08-04"]))
 SAMPLES = ["full_markers", "july_to_september", "july_window"]
@@ -167,6 +171,33 @@ def estimates(inputs):
     return pd.DataFrame(rows)
 
 
+def omit_etha_contrasts(means):
+    """Keep the same dates and replace the two-fund Ether average with ETHW."""
+    ether = means[means.fund.isin(["ETHW", "ETHV"])]
+    keys = ["outcome", "first", "cutoff", "n_pre", "n_post"]
+    change = ether.assign(change=ether.post - ether.pre)
+    by_fund = change.pivot(index=keys, columns="fund", values="change").rename_axis(columns=None)
+    by_fund["ETHW_minus_ETHV"] = by_fund["ETHW"] - by_fund["ETHV"]
+    require(len(by_fund) == 12 and not by_fund.isna().any().any(), "Ether references")
+    return by_fund.reset_index().sort_values(
+        ["outcome", "cutoff", "n_pre"], ascending=[True, False, True]
+    ).reset_index(drop=True)
+
+
+def omit_etha_panels(inputs):
+    """Descriptive slopes from the same date sets, with two weighting rules."""
+    july = [fund for fund in JULY_FUNDS if fund != "ETHA"]
+    out = inputs[["sample", "outcome", "inside", "outside"]].copy()
+    out["fund_days"] = 5 * (out.inside + out.outside)
+    # In a balanced panel the two-way fixed-effects slope equals the
+    # difference between cohort averages of the inside-minus-outside changes.
+    out["five_fund_slope"] = inputs[july].mean(axis=1) - inputs[["HODL", "ETHV"]].mean(axis=1)
+    out["bitcoin"] = inputs[["IBIT", "BITB"]].mean(axis=1) - inputs.HODL
+    out["ether"] = inputs.ETHW - inputs.ETHV
+    out["equal_asset_contrast"] = (out.bitcoin + out.ether) / 2
+    return out
+
+
 def crosscheck(results):
     event = pd.read_csv(TABLES / "nav_july_event_days.csv")
     for r in results["contrasts"].itertuples():
@@ -180,6 +211,18 @@ def crosscheck(results):
     for r in results["post_variation"].itertuples():
         post = event[(event.asset == r.asset) & (event.outcome == r.outcome) & (event.event_day > 0)]
         equal([r.mean, r.sd, r.low, r.high], post.raw_gap_bps.agg(["mean","std","min","max"]))
+    omitted = results["ether_without_etha"]
+    historic = pd.read_csv(TABLES / "nav_july_sponsor_sensitivity.csv")
+    for outcome in OUTCOMES:
+        # For Ether only, omitting BlackRock is identical to omitting ETHA.
+        anchor = historic[(historic.asset == "ETH") & (historic.outcome == outcome)
+                          & (historic.omitted_sponsor == "BlackRock")]
+        match = omitted[(omitted.outcome == outcome) & (omitted.cutoff == "2025-07-30")]
+        equal(match.loc[match.n_pre == 10, "ETHW_minus_ETHV"].item(),
+              anchor.mean_post_centered_gap_bps.item())
+        short = results["panels_without_etha"]
+        short = short[(short.outcome == outcome) & (short["sample"] == "july_window")]
+        equal(short.ether.item(), match.loc[match.n_pre == 40, "ETHW_minus_ETHV"].item())
     prior = pd.read_csv(TABLES / "table_nav_fund_specific_implementation.csv").set_index("model")
     full = results["estimates"].query("sample == 'full_markers'").set_index("outcome")
     for name, model in zip(OUTCOMES, ["nav_abs_premium", "nav_abs_tracking"]):
@@ -202,6 +245,8 @@ def main():
                   ["fund_means", "model_inputs", "post_variation"]}
     result["contrasts"] = contrasts(result["fund_means"])
     result["estimates"] = estimates(result["model_inputs"])
+    result["ether_without_etha"] = omit_etha_contrasts(result["fund_means"])
+    result["panels_without_etha"] = omit_etha_panels(result["model_inputs"])
     crosscheck(result)
     if args.write:
         args.write.mkdir(exist_ok=False)
@@ -213,6 +258,8 @@ def main():
                                           atol=1e-8, rtol=1e-9, check_exact=False)
     print(result["contrasts"][["asset","outcome","cutoff","n_pre","n_post","contrast"]].to_string(index=False))
     print(result["estimates"].to_string(index=False))
+    print(result["ether_without_etha"].to_string(index=False))
+    print(result["panels_without_etha"].to_string(index=False))
     print("Checks passed.", "Fund-day re-estimation." if args.panel else "Aggregate verification only.")
 
 

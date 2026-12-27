@@ -12,13 +12,13 @@
 #
 # Core empirical question:
 #   How did price alignment, daily spread proxies and trading activity evolve
-#   around regulatory permission and documented fund-level in-kind availability?
+#   around regulatory permission and fund-specific disclosures on in-kind processing?
 #
 # Primary data:
 #   Yahoo Finance daily OHLCV (frozen/cached locally after first successful pull).
 #
 # External data:
-#   1) Fund-level implementation dates are encoded in a transparent manifest using
+#   1) Fund-level documentation dates are encoded in a transparent manifest using
 #      public SEC/issuer evidence available through 2026-09-20.
 #   2) BASLAT_TAM_ANALIZ.R supplies official daily price/NAV ratios.
 #      For a standalone run, daily NAV levels can still be supplied in:
@@ -32,16 +32,15 @@
 #        crypto ETPs vs matched/broad commodity-ETP controls,
 #        fund FE + date FE, event date 2025-07-29.
 #   B) Fund-specific implementation robustness:
-#        verified operational implementation dates where public evidence is strong,
+#        registration or agreement-form dates,
 #        fund FE + date FE.
 #
 # IMPORTANT INTERPRETATION:
 #   The July 29, 2025 SEC action was anticipated to some degree and coincided with
 #   other crypto-ETP regulatory actions. Therefore, this pipeline does NOT label
 #   the common-date design as a clean unanticipated causal shock. The analysis is
-#   framed as a regulatory/operational regime transition. Fund-specific operational
-#   dates, matched controls, pre-trends, placebo dates, and alternative windows are
-#   used to strengthen identification.
+#   descriptive. We assess sensitivity to the document dates, candidate controls,
+#   pre-event trends, placebo dates and alternative windows.
 #
 # Reproducibility:
 #   - deterministic seed
@@ -59,9 +58,12 @@
 #
 # Key institutional references:
 #   SEC, 2025-07-29: in-kind creations/redemptions permitted for spot crypto ETPs.
-#   BlackRock IBIT/ETHA effectiveness: 2025-07-31.
-#   Fidelity FBTC/FETH effectiveness: 2025-07-31.
-#   Bitwise BITB/ETHW issuer implementation announcement: 2025-07-31.
+#   BlackRock registration amendments effective 2025-07-31. IBIT reported four
+#   signed in-kind AP agreements. ETHA reported none then or on 2025-08-05.
+#   The report filed 2025-11-06 named Virtu without dating execution.
+#   See nav_check/sources.csv and check_nav.py for the ETHA exclusion.
+#   Fidelity FBTC/FETH registration amendments effective 2025-07-31.
+#   Bitwise BITB/ETHW registration and announcement: 2025-07-31.
 #   VanEck HODL/ETHV AP agreement update: 2025-11-20.
 #   ARKB prospectus supplement allowing in-kind alternative: 2025-07-30.
 #   ARKB is retained as a medium-confidence date and excluded from high-confidence
@@ -87,7 +89,7 @@
 #     six commodity-ETP controls, subject to the objective eligibility audit;
 #   - retains DEFI only in the manifest as a documented structural exclusion
 #     (include_main=FALSE) because its product/ticker/strategy changed across the sample;
-#   - preserves regulatory-date DiD, verified operational-date models, Sun-Abraham,
+#   - preserves regulatory-date DiD, documentation-date models, Sun-Abraham,
 #     wild-cluster bootstrap, pre-trend/placebo diagnostics, underlying-market controls,
 #     stress tests, concentration analysis, NAV gates, corporate-action audit, hashes,
 #     session/package audit and reproducibility controls from the validated V1 pipeline;
@@ -738,8 +740,8 @@ if (CFG$PUBLICATION_MODE) {
 # Notes:
 # - "launch_date" means start of the relevant U.S. spot-ETP regime for this study.
 # - Legacy conversions and mini spin-offs are explicitly marked.
-# - High-confidence fund-specific in-kind dates are used only when public evidence
-#   indicates actual operational/regulatory effectiveness, not merely SEC permission.
+# - The legacy in_kind_effective_date is the study's document marker.
+#   High confidence applies to the date of a document, never to first use.
 # - Unverified dates stay NA rather than being guessed.
 
 crypto_manifest <- data.table(
@@ -789,7 +791,7 @@ crypto_manifest <- data.table(
     NA,            # DEFI
     NA,            # BTC Mini
     # Ether
-    "2025-07-31",  # ETHA
+    "2025-07-31",  # ETHA: registration only, no signed in-kind AP agreement then
     "2025-07-31",  # FETH
     "2025-07-31",  # ETHW
     "2025-11-20",  # ETHV
@@ -909,8 +911,8 @@ if ("CETH" %in% universe_manifest$symbol) {
 write_csv_safe(universe_manifest, file.path(DIR$csv, "etp_manifest.csv"))
 write_csv_safe(factor_manifest, file.path(DIR$csv, "factor_manifest.csv"))
 
-# A quarterly report can establish a lower bound for cash-only operation. The
-# later AP agreement is separately tracked as evidence of in-kind availability.
+# VanEck prospectuses and quarterly reports support a cash comparison through
+# September. Daily access from October 1 to November 19 remains unverified.
 source_bounded_cash_only <- function() {
   data.table(
     symbol = c("HODL", "ETHV"), cash_only_through = as.Date("2025-09-30"),
@@ -1810,8 +1812,8 @@ panel <- merge(
 
 panel[is.na(stress_vix), stress_vix := 0L]
 
-# Fund-specific availability. The previous verification series is retained for
-# comparability. Medium-confidence and unresolved dates remain unclassified.
+# Legacy active_inkind marks whether a document date has been reached.
+# It cannot establish AP readiness or use. Unresolved dates remain unclassified.
 panel[, high_conf_implementation :=
         cohort == "CRYPTO" & implementation_confidence == "high" &
         !is.na(in_kind_effective_date)]
@@ -2542,8 +2544,8 @@ write_csv_safe(
 # 15. FUND-SPECIFIC HIGH-CONFIDENCE IMPLEMENTATION ROBUSTNESS
 # ------------------------------------------------------------------------------
 # This specification intentionally excludes unknown/medium-confidence dates.
-# Identification comes from staggered operational implementation among funds with
-# directly verified high-confidence dates.
+# The panel contrasts staggered fund documents, including registration for
+# all six July funds. Operational dates remain unobserved.
 
 impl_panel <- panel[
   cohort == "CRYPTO" &
@@ -3639,7 +3641,7 @@ audit <- rbindlist(list(
   data.table(
     check = "Fund-specific implementation dates never imputed",
     pass = TRUE,
-    detail = "Unknown dates remain NA; medium/unknown dates are excluded from high-confidence operational analysis."
+    detail = "Unknown dates remain NA; medium/unknown dates are excluded from documentation-date analysis."
   ),
   data.table(
     check = "NAV coverage gate",
@@ -3791,7 +3793,7 @@ readme_lines <- c(
   "",
   "ROBUSTNESS",
   "Dynamic event study + formal joint pre-trend test; BTC vs ETH; legacy/mini/new funds;",
-  "strictly lagged past-only VIX and crypto-specific stress; verified fund-level implementation dates;",
+  "strictly lagged past-only VIX and crypto-specific stress; fund-level documentation dates;",
   "Sun-Abraham staggered adoption; wild-cluster bootstrap; matching balance/common support;",
   "strictly lagged underlying-market controls; fund-age/trend controls; placebo dates; alternative windows;",
   "formal HHI/Top-3 ITS-HAC tests; corporate-action audit; alternative liquidity measures.",
@@ -3800,14 +3802,14 @@ readme_lines <- c(
   paste0("NAV measurement source: ", CFG$NAV_INPUT_MODE),
   "The full run uses issuer-reported price/NAV ratios documented in nav/nav_source_manifest.csv.",
   "The standalone levels route accepts data_external/nav_history.csv with ticker,date,nav.",
-  "NAV models report ratios and log returns in decimal units. Operational contrasts report basis points.",
+  "NAV models report ratios and log returns in decimal units. Cohort contrasts report basis points.",
   "Publication mode applies BTC/ETH and implementation-window coverage criteria.",
   "",
   "INTERPRETATION",
   "The regulatory-date design is not described as a perfectly unanticipated causal shock.",
   "Common-date coefficients are described as post-transition differences/associations where appropriate.",
-  "Pre-trend, placebo, operational-date, and staggered-adoption diagnostics govern causal interpretation.",
-  "Fund-specific implementation evidence and feasible robustness designs are used to strengthen inference."
+  "Document dates measure neither operational readiness nor first use.",
+  "ETHA had no signed in-kind AP agreement as of 2025-08-05. See nav_check for omission checks."
 )
 
 writeLines(
@@ -3862,7 +3864,7 @@ cat("\n",
     "Regulatory event: ", as.character(CFG$REG_DATE), "\n",
     "Eligible crypto ETPs: ", uniqueN(panel[cohort == "CRYPTO", symbol]), "\n",
     "Eligible controls: ", uniqueN(panel[cohort == "CONTROL", symbol]), "\n",
-    "High-confidence implementation funds: ",
+    "Funds with retained document dates: ",
       uniqueN(panel[high_conf_implementation == TRUE, symbol]), "\n",
     "Publication mode: ", CFG$PUBLICATION_MODE, "\n",
     "Yahoo mandatory-factor coverage: ", cache_coverage_ok, "\n",

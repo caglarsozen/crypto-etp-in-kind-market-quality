@@ -1,5 +1,7 @@
 #!/usr/bin/env Rscript
-# Issuer-reported daily premiums and discounts for the six verified funds.
+# Issuer-reported daily premiums and discounts for six funds.
+# implementation_date denotes a document marker. For ETHA, 31 July is
+# registration effectiveness. Its in-kind AP agreement date is unknown.
 # Called by BASLAT_TAM_ANALIZ.R before the main analysis.
 # The frozen sample is 2025-01-02 through 2026-09-18.
 
@@ -190,7 +192,7 @@ run_crypto_etp_nav <- function(project_dir, output_dir) {
     by = .(ticker, asset, sponsor, implementation_date)]
   if (nrow(coverage) != nrow(funds) || any(coverage$pre_implementation < 20L) ||
       any(coverage$post_implementation < 20L)) {
-    stop("Insufficient issuer data before or after documented implementation.")
+    stop("Insufficient issuer data before or after the fund document date.")
   }
 
   outcomes <- c("abs_premium_bps", "signed_premium_bps", "abs_tracking_gap_bps")
@@ -283,8 +285,8 @@ run_crypto_etp_nav <- function(project_dir, output_dir) {
     "Tracking gap is the absolute daily change in log price/NAV on consecutive trading sessions.",
     "July compares fixed same-asset fund groups with equal fund weights over +/-40 sessions.",
     "Its post mean subtracts the average group gap over the last ten common pre-event sessions.",
-    "November changes describe each fund before and after its implementation date.",
-    "The cash-only comparison evidence supports the July window."),
+    "November changes describe each fund before and after its document date.",
+    "ETHA belongs to the July registration cohort. Its operational date is unknown."),
     file.path(output, "nav_run_notes.txt"))
 
   message("NAV complete. ", nrow(daily_export), " fund-days across ", nrow(coverage),
